@@ -1,0 +1,15 @@
+{
+  "name": "My Extension",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "author": "Your Name",
+  "description": "A starter extension for Owlbear Rodeo",
+  "icon": "/icon.svg",
+  "action": {
+    "icon": "/icon.svg",
+    "title": "My Extension",
+    "popover": "/index.html",
+    "height": 500,
+    "width": 400
+  }
+}
