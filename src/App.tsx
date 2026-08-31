@@ -9,14 +9,19 @@ export default function App() {
   const [isGM, setIsGM] = useState(false);
 
   useEffect(() => {
-    OBR.onReady(async () => {
-      const role = await OBR.player.getRole();
-      setIsGM(role === "GM");
-    });
-    return OBR.player.onChange((player) => {
+  let unsubscribe: (() => void) | undefined;
+ 
+  OBR.onReady(async () => {
+    const role = await OBR.player.getRole();
+    setIsGM(role === "GM");
+ 
+    unsubscribe = OBR.player.onChange((player) => {
       setIsGM(player.role === "GM");
     });
-  }, []);
+  });
+ 
+  return () => unsubscribe?.();
+}, []);
 
   const sorted = [...state.combatants].sort((a, b) => b.initiative - a.initiative);
   const activeCombatant = sorted[state.activeIndex];
