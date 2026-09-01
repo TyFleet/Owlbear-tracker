@@ -10,7 +10,17 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
   background: transparent;
+}
+
+/* Falls back to dark-mode colors until the theme listener confirms
+   the real value, so nothing renders invisible on first paint. */
+body,
+body[data-theme="dark"] {
   color: #e5e5e5;
+}
+
+body[data-theme="light"] {
+  color: #1a1a1a;
 }
 
 .panel {
@@ -44,6 +54,19 @@ body {
   margin-bottom: 14px;
 }
 
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-bottom: 2px;
+}
+
+.toggle-row input {
+  cursor: pointer;
+}
+
 .turn-buttons {
   display: flex;
   gap: 8px;
@@ -66,6 +89,15 @@ button {
 button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.end-combat-btn {
+  border-color: #dc4c4c;
+  color: #dc4c4c;
+}
+
+.end-combat-btn:hover:not(:disabled) {
+  background: rgba(220, 76, 76, 0.12);
 }
 
 .empty-state {
@@ -98,9 +130,69 @@ button:disabled {
   background: rgba(124, 58, 237, 0.15);
 }
 
+.combatant-list li.selectable {
+  cursor: pointer;
+}
+
+.combatant-list li.selectable:hover {
+  background: rgba(124, 58, 237, 0.08);
+}
+
 .combatant-list .name {
   flex: 1;
   font-size: 13px;
+}
+
+.name.acted {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.player-toggle {
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  opacity: 0.25;
+  border-radius: 4px;
+}
+
+.player-toggle:hover {
+  opacity: 0.6;
+}
+
+.player-toggle.is-player {
+  opacity: 1;
+  color: #f5c542;
+}
+
+.acted-toggle {
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  background: transparent;
+  font-size: 11px;
+  opacity: 0.35;
+  border-radius: 4px;
+}
+
+.acted-toggle:hover {
+  opacity: 0.7;
+}
+
+.acted-toggle.is-acted {
+  opacity: 1;
+  color: #4cdc7a;
+  border-color: #4cdc7a;
 }
 
 .initiative-input {
@@ -136,4 +228,135 @@ button:disabled {
   font-size: 13px;
   font-weight: 600;
   color: #7c3aed;
+}
+
+.group-manager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 2px 6px 2px 10px;
+}
+
+.group-chip-remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 0 2px;
+  font-size: 10px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.group-chip-remove:hover {
+  opacity: 1;
+}
+
+.group-add-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.group-add-row input {
+  flex: 1;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.group-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group-section {
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.group-section.active {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.1);
+  box-shadow: 0 0 0 1px currentColor inset;
+}
+
+.group-section-label {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+  margin-bottom: 6px;
+}
+
+.group-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.active-pill {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #111;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.pick-hint {
+  margin-left: auto;
+  font-size: 10px;
+  opacity: 0.6;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.group-empty {
+  font-size: 12px;
+  opacity: 0.5;
+  margin: 0;
+}
+
+.group-select {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-size: 11px;
+  padding: 2px 4px;
+}
+
+/* Native <select> elements often ignore background: transparent and
+   fall back to the OS default (usually white), regardless of the
+   panel's theme — so this needs an explicit color per mode. */
+body[data-theme="dark"] .group-select {
+  background-color: #2a2a2a;
+  color: #e5e5e5;
+}
+
+body[data-theme="light"] .group-select {
+  background-color: #ffffff;
+  color: #1a1a1a;
 }

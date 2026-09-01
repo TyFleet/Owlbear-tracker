@@ -24,14 +24,16 @@ export function useTurnTrackerState() {
       const sceneReady = await OBR.scene.isReady();
       if (sceneReady) {
         const metadata = await OBR.scene.getMetadata();
-        const existing = metadata[METADATA_KEY] as TurnTrackerState | undefined;
-        if (existing) setState(existing);
+        const existing = metadata[METADATA_KEY] as Partial<TurnTrackerState> | undefined;
+        // Merge with EMPTY_STATE so older saved metadata (from before a
+        // field like groupInitiativeEnabled existed) doesn't come back undefined.
+        if (existing) setState({ ...EMPTY_STATE, ...existing });
       }
       setReady(true);
 
       unsubscribe = OBR.scene.onMetadataChange((metadata) => {
-        const next = metadata[METADATA_KEY] as TurnTrackerState | undefined;
-        if (next) setState(next);
+        const next = metadata[METADATA_KEY] as Partial<TurnTrackerState> | undefined;
+        if (next) setState({ ...EMPTY_STATE, ...next });
       });
     });
 
