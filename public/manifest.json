@@ -3,10 +3,10 @@
   "version": "0.1.0",
   "manifest_version": 1,
   "author": "Your Name",
-  "description": "A starter extension for Owlbear Rodeo",
+  "description": "Turn Tracker for Group and Individual initiative",
   "icon": "/icon.svg",
   "action": {
-    "icon": "/icon.svg",
+    "icon": "/OwlbearIcon.png",
     "title": "My Extension",
     "popover": "/index.html",
     "height": 500,
