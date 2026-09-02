@@ -1,8 +1,8 @@
 {
-  "name": "My Extension",
+  "name": "OwlBear Tracker",
   "version": "0.1.0",
   "manifest_version": 1,
-  "author": "Your Name",
+  "author": "Torva",
   "description": "Turn Tracker for Group and Individual initiative",
   "icon": "/icon.svg",
   "action": {
