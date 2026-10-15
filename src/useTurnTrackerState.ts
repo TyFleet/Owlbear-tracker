@@ -56,3 +56,6 @@ export function useTurnTrackerState() {
 
   return { state, updateState, ready };
 }
+
+/** The shared-state setter, passed down to components that change state. */
+export type UpdateState = ReturnType<typeof useTurnTrackerState>["updateState"];

@@ -7,7 +7,7 @@
   "icon": "/icon.svg",
   "action": {
     "icon": "/OwlbearIcon.png",
-    "title": "My Extension",
+    "title": "Turn Tracker",
     "popover": "/index.html",
     "height": 500,
     "width": 400

@@ -23,7 +23,7 @@ export type TurnTrackerState = {
   combatants: Combatant[];
   activeIndex: number; // used when groupInitiativeEnabled is false
   // Index into the array built by buildTurnOrder() — used when
-  // groupInitiativeEnabled is true. See turnOrder.ts.
+  // groupInitiativeEnabled is true. See logic/groupTurns.ts.
   activeGroupIndex: number;
   // Which player is currently spotlighted for a player-type slot — chosen
   // live by the GM (see App.tsx), not auto-assigned by list order. Cleared
