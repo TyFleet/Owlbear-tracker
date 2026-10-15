@@ -1,4 +1,4 @@
-import { Item } from "@owlbear-rodeo/sdk";
+import { Item, isImage } from "@owlbear-rodeo/sdk";
 import { Combatant, TurnTrackerState } from "../types";
 
 // Actions shared by both initiative modes. Every function here is pure:
@@ -9,11 +9,34 @@ export function clearActedFlags(combatants: Combatant[]): Combatant[] {
   return combatants.map((c) => ({ ...c, hasActed: false }));
 }
 
+/**
+ * The text shown on the token itself, falling back to the token's Name
+ * field when it has no text. Rich text is stored as Slate nodes, so if
+ * plainText is empty we flatten those instead.
+ */
+function tokenDisplayName(item: Item): string {
+  if (isImage(item)) {
+    const text = item.text.plainText.trim() || richTextToPlain(item.text.richText).trim();
+    if (text) return text;
+  }
+  return item.name;
+}
+
+function richTextToPlain(nodes: unknown[]): string {
+  return nodes
+    .map((node) => {
+      const n = node as { text?: string; children?: unknown[] };
+      return n.children ? richTextToPlain(n.children) : n.text ?? "";
+    })
+    .join(" ")
+    .replace(/\s+/g, " ");
+}
+
 export function combatantFromItem(item: Item): Combatant {
   return {
     id: crypto.randomUUID(),
     itemId: item.id,
-    name: item.name,
+    name: tokenDisplayName(item),
     initiative: 0,
     isPlayer: false,
     hasActed: false,
@@ -69,7 +92,7 @@ export function removeCombatant(state: TurnTrackerState, id: string): TurnTracke
 }
 
 export function resetRound(state: TurnTrackerState): TurnTrackerState {
-  return { ...state, round: 0, combatants: clearActedFlags(state.combatants) };
+  return { ...state, round: 1, combatants: clearActedFlags(state.combatants) };
 }
 
 /** Clears out everything but the players, ready for the next encounter. */
@@ -80,6 +103,6 @@ export function endCombat(state: TurnTrackerState): TurnTrackerState {
     activeIndex: 0,
     activeGroupIndex: 0,
     activePlayerId: undefined,
-    round: 0,
+    round: 1,
   };
 }
