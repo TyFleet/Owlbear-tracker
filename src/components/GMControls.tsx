@@ -76,10 +76,10 @@ export function GMControls({ state, update }: { state: TurnTrackerState; update:
       <button onClick={addSelectedTokens}>Add selected tokens</button>
       <div className="turn-buttons">
         <button onClick={() => update(previousTurn)} disabled={!turnsEnabled}>
-          ◀ Prev
+          ◀ Previous Round
         </button>
         <button onClick={() => update(nextTurn)} disabled={!turnsEnabled}>
-          Next ▶
+          Next Round ▶
         </button>
       </div>
       <div className="turn-buttons">

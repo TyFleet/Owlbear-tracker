@@ -74,6 +74,6 @@ export function previousGroupTurn(state: TurnTrackerState): TurnTrackerState {
     ...state,
     activeGroupIndex: prevIndex,
     activePlayerId: undefined,
-    round: wrapped ? Math.max(0, state.round - 1) : state.round,
+    round: wrapped ? Math.max(1, state.round - 1) : state.round,
   };
 }
