@@ -4,6 +4,7 @@ import { TurnTrackerState } from "../types";
 import { UpdateState } from "../useTurnTrackerState";
 import { addCombatants, combatantFromItem, endCombat, resetRound } from "../logic/actions";
 import { addMonsterGroup, removeMonsterGroup } from "../logic/groups";
+import { toggleMonstersFirst } from "../logic/groupTurns";
 import { canChangeTurn, nextTurn, previousTurn, toggleGroupInitiative } from "../logic/turns";
 
 /** The GM-only control panel at the top of the popover. */
@@ -43,6 +44,13 @@ export function GMControls({ state, update }: { state: TurnTrackerState; update:
         <input type="checkbox" checked={state.groupInitiativeEnabled} onChange={() => update(toggleGroupInitiative)} />
         Group initiative
       </label>
+
+      {state.groupInitiativeEnabled && (
+        <label className="toggle-row">
+          <input type="checkbox" checked={state.monstersFirst} onChange={() => update(toggleMonstersFirst)} />
+          Monsters go first
+        </label>
+      )}
 
       {state.groupInitiativeEnabled && (
         <div className="group-manager">

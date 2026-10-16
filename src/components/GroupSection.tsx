@@ -6,7 +6,8 @@ import { CombatantRow } from "./CombatantRow";
 /**
  * One block in the group view: the Players section, a monster group, or
  * Unassigned. Pass monsterGroups to show a group dropdown on each
- * non-player row, and onSelectPlayer to make rows clickable.
+ * non-player row, onSelectPlayer to make rows clickable, and onActivate
+ * to make the heading clickable (jumps the turn to this section).
  */
 export function GroupSection({
   label,
@@ -18,6 +19,7 @@ export function GroupSection({
   update,
   monsterGroups,
   onSelectPlayer,
+  onActivate,
   pickHint,
 }: {
   label: string;
@@ -29,11 +31,29 @@ export function GroupSection({
   update: UpdateState;
   monsterGroups?: MonsterGroup[];
   onSelectPlayer?: (id: string) => void;
+  onActivate?: () => void;
   pickHint?: boolean;
 }) {
   return (
     <div className={`group-section${active ? " active" : ""}`} style={{ borderColor: active ? color : undefined }}>
-      <div className="group-section-label" style={{ color }}>
+      <div
+        className={`group-section-label${onActivate ? " clickable" : ""}`}
+        style={{ color }}
+        onClick={onActivate}
+        role={onActivate ? "button" : undefined}
+        tabIndex={onActivate ? 0 : undefined}
+        title={onActivate ? `Make it ${label}'s turn` : undefined}
+        onKeyDown={
+          onActivate
+            ? (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onActivate();
+                }
+              }
+            : undefined
+        }
+      >
         <span className="group-dot" style={{ background: color }} />
         {label}
         {active && <span className="active-pill" style={{ background: color }}>Now</span>}

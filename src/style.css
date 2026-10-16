@@ -305,6 +305,18 @@ button:disabled {
   margin-bottom: 6px;
 }
 
+/* GM can click a group's heading to make it the current turn. */
+.group-section-label.clickable {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.group-section-label.clickable:hover,
+.group-section-label.clickable:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 .group-dot {
   display: inline-block;
   width: 8px;
