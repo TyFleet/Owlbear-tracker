@@ -13,10 +13,12 @@ tracker to everyone in the room via scene metadata.
 - `src/useTurnTrackerState.ts` — the sync layer. Reads/writes
   `OBR.scene.metadata` under a namespaced key and subscribes to
   `OBR.scene.onMetadataChange` so every connected client stays in sync.
-- `src/obr/` — small hooks for Owlbear state that isn't the tracker itself
-  (`useIsGM`, `useObrTheme`).
+- `src/obr/` — everything that talks to the Owlbear SDK outside the sync
+  layer: hooks (`useIsGM`, `useObrTheme`) and `tokens.ts`, which turns a
+  scene item into a combatant.
 - `src/logic/` — pure `(state, ...) => nextState` functions for every action.
-  No React or Owlbear calls, so they can be read and tested on their own.
+  No React or Owlbear imports, so they can be read and tested on their own
+  (importing the SDK needs a browser, so keep it out of this folder).
   - `actions.ts` — shared by both modes (add/remove, initiative, acted, end combat).
   - `groups.ts` — creating, removing and assigning monster groups.
   - `individualTurns.ts` / `groupTurns.ts` — next/prev turn rules per mode.
@@ -35,6 +37,18 @@ npm run dev
 ```
 
 Add the extension in Owlbear Rodeo with `http://localhost:5173/manifest.json`.
+
+## Tests
+
+```bash
+npm test            # run once
+npm run test:watch  # re-run on save
+```
+
+Tests live next to the code they cover (`src/logic/*.test.ts`) and use
+the builders in `src/logic/testFixtures.ts` for test data. CI
+(`.github/workflows/ci.yml`) runs the tests and a full build on every
+pull request.
 
 ## Building for real hosting
 
