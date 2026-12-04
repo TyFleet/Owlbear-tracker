@@ -1,6 +1,6 @@
 import { TurnTrackerState } from "../types";
 import { UpdateState } from "../useTurnTrackerState";
-import { getActiveSlot, selectActivePlayer } from "../logic/groupTurns";
+import { getActiveSlot, jumpToGroup, selectActivePlayer } from "../logic/groupTurns";
 import { GroupSection } from "./GroupSection";
 
 const PLAYERS_COLOR = "#7c3aed";
@@ -54,6 +54,7 @@ export function GroupView({
           isGM={isGM}
           update={update}
           monsterGroups={state.monsterGroups}
+          onActivate={isGM && !active ? () => update((s) => jumpToGroup(s, g.id)) : undefined}
         />
       ),
     };

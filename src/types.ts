@@ -31,6 +31,9 @@ export type TurnTrackerState = {
   activePlayerId?: string;
   round: number;
   groupInitiativeEnabled: boolean;
+  // Group mode only: when true, each round starts with a monster group
+  // instead of a player. See buildTurnOrder().
+  monstersFirst: boolean;
   monsterGroups: MonsterGroup[];
 };
 
@@ -40,6 +43,7 @@ export const EMPTY_STATE: TurnTrackerState = {
   activeGroupIndex: 0,
   round: 1,
   groupInitiativeEnabled: false,
+  monstersFirst: false,
   monsterGroups: [],
 };
 

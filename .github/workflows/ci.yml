@@ -1,0 +1,29 @@
+name: CI
+
+# Runs on every pull request and on pushes to the main branches, so a PR
+# shows a green check (or a red cross) before it's merged.
+on:
+  pull_request:
+  push:
+    branches: [main, development-branch]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      # Type-checks with tsc, then builds the production bundle.
+      - name: Build
+        run: npm run build
