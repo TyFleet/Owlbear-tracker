@@ -92,11 +92,12 @@ export function previousGroupTurn(state: TurnTrackerState): TurnTrackerState {
   const order = getTurnOrder(state);
   if (order.length === 0) return state;
   const wrapped = state.activeGroupIndex === 0;
+  if (wrapped && state.round <= 1) return state; // already at the very first turn of the fight
   const prevIndex = (state.activeGroupIndex - 1 + order.length) % order.length;
   return {
     ...state,
     activeGroupIndex: prevIndex,
     activePlayerId: undefined,
-    round: wrapped ? Math.max(1, state.round - 1) : state.round,
+    round: wrapped ? state.round - 1 : state.round,
   };
 }

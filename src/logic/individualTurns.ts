@@ -30,9 +30,10 @@ export function previousIndividualTurn(state: TurnTrackerState): TurnTrackerStat
   if (count === 0) return state;
   const prevIndex = state.activeIndex - 1;
   const wrapped = prevIndex < 0;
+  if (wrapped && state.round <= 1) return state; // already at the very first turn of the fight
   return {
     ...state,
     activeIndex: wrapped ? count - 1 : prevIndex,
-    round: wrapped ? Math.max(1, state.round - 1) : state.round,
+    round: wrapped ? state.round - 1 : state.round,
   };
 }
