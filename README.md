@@ -1,9 +1,29 @@
 # Owlbear Rodeo Turn Tracker
 
-A React + TypeScript Owlbear Rodeo extension that syncs a shared turn/initiative
-tracker to everyone in the room via scene metadata.
+An extension that tracks group and individual initiative visible to all parties. Designed with Draw Steel and D&D in mind.
 
-## What's here
+## Install
+
+Live install 
+1. In Owlbear Rodeo open extensions
+2. Select add custom extension button
+3. Paste link below into the box and click add
+
+https://owlbear-tracker.vercel.app/manifest.json
+
+## Features
+
+- Swap between group initiative and per person initiative
+- In group initiative: toggle for monsters going first
+- Group naming on creation
+- Select tokens and add them to the tracker
+- Round based advancement
+- Reset the round
+- End Combat: Removes all tokens except for players
+- Denote tokens as players
+- In Group, pick which player's turn it is in that group, cross them out when acted
+
+## How it's built
 
 - `public/manifest.json` — the extension's entry point (action popover only —
   tools are registered in code, not the manifest).
@@ -56,24 +76,23 @@ pull request.
 npm run build
 ```
 
-Host `dist/` anywhere with HTTPS, then point your manifest URL there.
+Deployed on Vercel from main branch
 
 ## How the sync works
 
 Scene metadata is a shared object every extension writes its own namespaced
-key into (`com.example.turn-tracker/state` here). Any client that calls
+key into (`com.torva.turn-tracker/state` here). Any client that calls
 `OBR.scene.setMetadata()` triggers `onMetadataChange` on every other
 connected client — that's the entire realtime mechanism, no server of your
 own required. `useTurnTrackerState` wraps that in a small hook so `App.tsx`
 just calls `updateState(prev => ...)` like normal React state.
 
-## Where to go next
+## Roadmap
 
 - Highlight the active combatant's actual token on the map (via
   `OBR.scene.items.updateItems`) so it's visible outside the popover.
 - Add HP tracking and status/condition tags to each combatant.
-- Consider a player-visible vs. GM-only view if you don't want HP numbers
-  shown to everyone.
+- player-visible vs. GM-only view for info that the GM may want private
 
 ## Docs
 

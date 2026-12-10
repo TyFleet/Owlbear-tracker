@@ -59,4 +59,4 @@ export const GROUP_COLOR_PALETTE = [
 ];
 
 // Namespaced key so this doesn't collide with other extensions' scene metadata.
-export const METADATA_KEY = "com.example.turn-tracker/state";
+export const METADATA_KEY = "com.torva.turn-tracker/state";
