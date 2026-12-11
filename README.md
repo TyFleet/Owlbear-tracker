@@ -4,7 +4,6 @@ An extension that tracks group and individual initiative visible to all parties.
 
 ## Install
 
-Live install 
 1. In Owlbear Rodeo open extensions
 2. Select add custom extension button
 3. Paste link below into the box and click add
