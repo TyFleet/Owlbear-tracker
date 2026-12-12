@@ -2,6 +2,8 @@
 
 An extension that tracks group and individual initiative visible to all parties. Designed with Draw Steel and D&D in mind.
 
+https://github.com/user-attachments/assets/568ee3a5-df02-4515-a1cd-5472a5aab99d
+
 ## Install
 
 1. In Owlbear Rodeo open extensions
