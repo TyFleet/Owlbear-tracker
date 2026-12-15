@@ -23,52 +23,91 @@ export function CombatantRow({
   onSelect?: () => void; // makes the whole row clickable
   children?: ReactNode;
 }) {
-  const className = [active && "active", onSelect && "selectable"].filter(Boolean).join(" ");
+  const className = [active && "active", onSelect && "selectable"]
+    .filter(Boolean)
+    .join(" ");
+
+  const playerText = c.isPlayer
+    ? {
+        title: "Player token — click to unmark",
+        label: `Unmark ${c.name} as player`,
+      }
+    : { title: "Mark as player token", label: `Mark ${c.name} as player` };
+  const actedText = c.hasActed
+    ? {
+        title: "Mark as not yet acted",
+        label: `Mark ${c.name} as not yet acted`,
+      }
+    : { title: "Mark as acted", label: `Mark ${c.name} as acted` };
 
   return (
     <li className={className} onClick={onSelect}>
       {isGM ? (
-        <button
+        <RowButton
           className={`player-toggle${c.isPlayer ? " is-player" : ""}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            update((s) => togglePlayer(s, c.id));
-          }}
-          title={c.isPlayer ? "Player token — click to unmark" : "Mark as player token"}
-          aria-label={c.isPlayer ? `Unmark ${c.name} as player` : `Mark ${c.name} as player`}
+          title={playerText.title}
+          label={playerText.label}
+          onClick={() => update((s) => togglePlayer(s, c.id))}
         >
           ★
-        </button>
+        </RowButton>
       ) : (
-        c.isPlayer && <span className="player-toggle is-player" title="Player token">★</span>
+        c.isPlayer && (
+          <span className="player-toggle is-player" title="Player token">
+            ★
+          </span>
+        )
       )}
       <span className={`name${c.hasActed ? " acted" : ""}`}>{c.name}</span>
       {children}
       {isGM && (
-        <button
-          className={`acted-toggle${c.hasActed ? " is-acted" : ""}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            update((s) => toggleActed(s, c.id));
-          }}
-          title={c.hasActed ? "Mark as not yet acted" : "Mark as acted"}
-          aria-label={c.hasActed ? `Mark ${c.name} as not yet acted` : `Mark ${c.name} as acted`}
-        >
-          ✓
-        </button>
-      )}
-      {isGM && (
-        <button
-          className="remove-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            update((s) => removeCombatant(s, c.id));
-          }}
-          aria-label={`Remove ${c.name}`}
-        >
-          ✕
-        </button>
+        <>
+          <RowButton
+            className={`acted-toggle${c.hasActed ? " is-acted" : ""}`}
+            title={actedText.title}
+            label={actedText.label}
+            onClick={() => update((s) => toggleActed(s, c.id))}
+          >
+            ✓
+          </RowButton>
+          <RowButton
+            className="remove-btn"
+            title={`Remove ${c.name}`}
+            label={`Remove ${c.name}`}
+            onClick={() => update((s) => removeCombatant(s, c.id))}
+          >
+            ✕
+          </RowButton>
+        </>
       )}
     </li>
+  );
+}
+
+function RowButton({
+  className,
+  title,
+  label,
+  onClick,
+  children,
+}: {
+  className: string;
+  title?: string;
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      className={className}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      title={title}
+      aria-label={label}
+    >
+      {children}
+    </button>
   );
 }
