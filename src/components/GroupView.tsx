@@ -1,6 +1,10 @@
 import { TurnTrackerState } from "../types";
 import { UpdateState } from "../useTurnTrackerState";
-import { getActiveSlot, jumpToGroup, selectActivePlayer } from "../logic/groupTurns";
+import {
+  getActiveSlot,
+  jumpToGroup,
+  selectActivePlayer,
+} from "../logic/groupTurns";
 import { GroupSection } from "./GroupSection";
 
 const PLAYERS_COLOR = "#7c3aed";
@@ -35,7 +39,9 @@ export function GroupView({
       activeCombatantId={playersActive ? state.activePlayerId : undefined}
       isGM={isGM}
       update={update}
-      onSelectPlayer={isGM ? (id) => update((s) => selectActivePlayer(s, id)) : undefined}
+      onSelectPlayer={
+        isGM ? (id) => update((s) => selectActivePlayer(s, id)) : undefined
+      }
       pickHint={playersActive && !state.activePlayerId}
     />
   );
@@ -54,14 +60,25 @@ export function GroupView({
           isGM={isGM}
           update={update}
           monsterGroups={state.monsterGroups}
-          onActivate={isGM && !active ? () => update((s) => jumpToGroup(s, g.id)) : undefined}
+          onActivate={
+            isGM && !active
+              ? () => update((s) => jumpToGroup(s, g.id))
+              : undefined
+          }
         />
       ),
     };
   });
 
-  const sections = [{ active: playersActive, element: playersSection }, ...groupSections];
-  const ordered = [...sections.filter((s) => s.active), ...sections.filter((s) => !s.active)];
+  // Tag each section with whether it's active, so the active one can be moved to the top.
+  const sections = [
+    { active: playersActive, element: playersSection },
+    ...groupSections,
+  ];
+  const ordered = [
+    ...sections.filter((s) => s.active),
+    ...sections.filter((s) => !s.active),
+  ];
 
   return (
     <div className="group-view">

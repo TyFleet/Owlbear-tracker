@@ -2,6 +2,7 @@ import { Combatant, MonsterGroup } from "../types";
 import { UpdateState } from "../useTurnTrackerState";
 import { assignGroup } from "../logic/groups";
 import { CombatantRow } from "./CombatantRow";
+import { KeyboardEvent } from "react";
 
 /**
  * One block in the group view: the Players section, a monster group, or
@@ -34,29 +35,39 @@ export function GroupSection({
   onActivate?: () => void;
   pickHint?: boolean;
 }) {
+  const clickable = onActivate !== undefined;
+  const clickableProps = clickable
+    ? {
+        role: "button",
+        tabIndex: 0,
+        title: `Make it ${label}'s turn`,
+        onClick: onActivate,
+        onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            onActivate();
+          }
+        },
+      }
+    : {};
+
   return (
-    <div className={`group-section${active ? " active" : ""}`} style={{ borderColor: active ? color : undefined }}>
+    <div
+      className={`group-section${active ? " active" : ""}`}
+      style={{ borderColor: active ? color : undefined }}
+    >
       <div
-        className={`group-section-label${onActivate ? " clickable" : ""}`}
+        className={`group-section-label${clickable ? " clickable" : ""}`}
         style={{ color }}
-        onClick={onActivate}
-        role={onActivate ? "button" : undefined}
-        tabIndex={onActivate ? 0 : undefined}
-        title={onActivate ? `Make it ${label}'s turn` : undefined}
-        onKeyDown={
-          onActivate
-            ? (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onActivate();
-                }
-              }
-            : undefined
-        }
+        {...clickableProps}
       >
         <span className="group-dot" style={{ background: color }} />
         {label}
-        {active && <span className="active-pill" style={{ background: color }}>Now</span>}
+        {active && (
+          <span className="active-pill" style={{ background: color }}>
+            Now
+          </span>
+        )}
         {pickHint && <span className="pick-hint">click a player</span>}
       </div>
       {combatants.length === 0 ? (
@@ -77,7 +88,11 @@ export function GroupSection({
                   className="group-select"
                   value={c.groupId ?? ""}
                   onClick={(e) => e.stopPropagation()}
-                  onChange={(e) => update((s) => assignGroup(s, c.id, e.target.value || undefined))}
+                  onChange={(e) =>
+                    update((s) =>
+                      assignGroup(s, c.id, e.target.value || undefined),
+                    )
+                  }
                 >
                   <option value="">Unassigned</option>
                   {monsterGroups.map((g) => (
